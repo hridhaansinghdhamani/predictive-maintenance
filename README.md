@@ -1,297 +1,478 @@
-# ⚙️ Predictive Maintenance System using Machine Learning
+\# ⚙️ Predictive Maintenance System using Machine Learning
+
+
 
 An end-to-end Machine Learning project that predicts machine failure using industrial sensor data. This project follows a production-style ML pipeline architecture with data ingestion, validation, transformation, model training, prediction pipeline, and an interactive Streamlit dashboard.
 
----
 
-# 📌 Project Overview
+
+\---
+
+
+
+\## 📌 Project Overview
+
+
 
 Predictive maintenance helps industries reduce machine downtime, maintenance costs, and unexpected equipment failures by predicting failures before they occur.
 
+
+
 This project uses machine sensor parameters to classify whether a machine is likely to fail or operate normally.
+
+
 
 The complete ML workflow includes:
 
-- Data Ingestion
-- Data Validation
-- Data Transformation
-- Feature Engineering
-- Model Training
-- Model Saving
-- Prediction Pipeline
-- Streamlit Web Application
 
----
 
-# 🎯 Problem Statement
+\- Data Ingestion
+
+\- Data Validation
+
+\- Data Transformation
+
+\- Feature Engineering
+
+\- Model Training
+
+\- Model Saving
+
+\- Prediction Pipeline
+
+\- Streamlit Web Application
+
+
+
+\---
+
+
+
+\## 🎯 Problem Statement
+
+
 
 Industrial machines continuously generate sensor data. Unexpected machine failures can lead to:
 
-- Production loss
-- Increased maintenance cost
-- Equipment damage
-- Operational downtime
+
+
+\- Production loss
+
+\- Increased maintenance cost
+
+\- Equipment damage
+
+\- Operational downtime
+
+
 
 The objective of this project is to build an ML-based predictive maintenance system that predicts possible machine failures using sensor parameters.
 
----
 
-# 📊 Dataset
 
-## AI4I 2020 Predictive Maintenance Dataset
+\---
+
+
+
+\# 📊 Dataset
+
+
+
+\## AI4I 2020 Predictive Maintenance Dataset
+
+
 
 The dataset contains industrial machine sensor readings.
 
-## Features
 
-- Machine Type
-- Air Temperature [K]
-- Process Temperature [K]
-- Rotational Speed [rpm]
-- Torque [Nm]
-- Tool Wear [min]
 
-## Target Variable
+\### Features
 
-Machine Failure
 
----
 
-# 🏗️ Machine Learning Pipeline Architecture
+\- Machine Type
 
-```text
+\- Air Temperature \[K]
+
+\- Process Temperature \[K]
+
+\- Rotational Speed \[rpm]
+
+\- Torque \[Nm]
+
+\- Tool Wear \[min]
+
+
+
+\### Target Variable
+
+
+
+
+
+Machine failure
+
+
+
+
+
+\---
+
+
+
+\# 🏗️ Machine Learning Pipeline Architecture
+
+
+
+
+
 Raw Dataset
-      ↓
+
+|
+
+↓
+
 Data Ingestion
-      ↓
+
+|
+
+↓
+
 Data Validation
-      ↓
+
+|
+
+↓
+
 Data Transformation
-      ↓
+
+|
+
+↓
+
 Model Training
-      ↓
+
+|
+
+↓
+
 Model Saving
-      ↓
+
+|
+
+↓
+
 Prediction Pipeline
-      ↓
+
+|
+
+↓
+
 Streamlit Dashboard
-```
-
----
-
-# 🛠️ Technologies Used
-
-## Programming Language
-
-- Python
-
-## Data Processing
-
-- Pandas
-- NumPy
-
-## Machine Learning
-
-- Scikit-learn
-
-## Models
-
-- Logistic Regression
-- Random Forest
-- Gradient Boosting
-
-## Deployment
-
-- Streamlit
-
-## Tools
-
-- Git
-- Virtual Environment
-
----
-
-# 🤖 Best Performing Model
-
-After evaluating multiple machine learning algorithms, the best-performing model was selected based on predictive performance and saved for inference.
-
-The trained model is used by the Prediction Pipeline and Streamlit application to predict machine failure in real time.
 
 
-# 📂 Project Structure
 
-```text
+
+
+\---
+
+
+
+\# 🛠️ Technologies Used
+
+
+
+\## Programming Language
+
+
+
+\- Python
+
+
+
+\## Data Processing
+
+
+
+\- Pandas
+
+\- NumPy
+
+
+
+\## Machine Learning
+
+
+
+\- Scikit-learn
+
+
+
+\## Models
+
+
+
+\- Logistic Regression
+
+\- Random Forest
+
+\- Gradient Boosting
+
+
+
+\## Deployment
+
+
+
+\- Streamlit
+
+
+
+\## Tools
+
+
+
+\- Git
+
+\- Virtual Environment
+
+
+
+\---
+
+
+
+\# 📂 Project Structure
+
+
+
+
+
 predictive-maintenance/
 
+
+
+│
+
 ├── app.py
+
 ├── main.py
+
 ├── predict.py
+
 ├── requirements.txt
+
 ├── README.md
+
+│
 
 ├── src/
 
-│   ├── components/
-│   │   ├── data_ingestion.py
-│   │   ├── data_validation.py
-│   │   ├── data_transformation.py
-│   │   └── model_trainer.py
+│ │
 
-│   ├── pipeline/
-│   │   ├── stage_01_data_ingestion.py
-│   │   ├── stage_02_data_validation.py
-│   │   ├── stage_03_data_transformation.py
-│   │   ├── stage_04_model_trainer.py
-│   │   └── prediction_pipeline.py
+│ ├── components/
 
-│   ├── config/
-│   ├── constants/
-│   ├── entity/
-│   └── utils/
+│ │ ├── data\_ingestion.py
+
+│ │ ├── data\_validation.py
+
+│ │ ├── data\_transformation.py
+
+│ │ └── model\_trainer.py
+
+│ │
+
+│ ├── pipeline/
+
+│ │ ├── stage\_01\_data\_ingestion.py
+
+│ │ ├── stage\_02\_data\_validation.py
+
+│ │ ├── stage\_03\_data\_transformation.py
+
+│ │ ├── stage\_04\_model\_trainer.py
+
+│ │ └── prediction\_pipeline.py
+
+│ │
+
+│ ├── config/
+
+│ ├── constants/
+
+│ ├── entity/
+
+│ └── utils/
+
+│
 
 ├── artifacts/
 
+│
+
 └── data/
-```
 
----
 
-# ⚙️ Installation
 
-## Clone Repository
+
+
+\---
+
+
+
+\# ⚙️ Installation
+
+
+
+\## Clone Repository
+
+
 
 ```bash
-git clone https://github.com/hridhaansinghdhamani/predictive-maintenance.git
-```
 
-## Create Virtual Environment
+git clone <repository-url>
 
-```bash
+Create Virtual Environment
+
 python -m venv venv
-```
 
-## Activate Environment
+Activate Environment
 
-### Windows
 
-```bash
-venv\Scripts\activate
-```
 
-## Install Dependencies
+Windows:
 
-```bash
+
+
+venv\\Scripts\\activate
+
+Install Dependencies
+
 pip install -r requirements.txt
-```
 
----
+🚀 Running the Project
 
-# 🚀 Running the Project
+1\. Train Machine Learning Pipeline
 
-## 1. Train Machine Learning Pipeline
-
-```bash
 python main.py
-```
+
+
 
 This performs:
 
-- Data Ingestion
-- Data Validation
-- Data Transformation
-- Model Training
-- Model Saving
 
----
 
-## 2. Run Prediction
+Data Ingestion
 
-```bash
+Data Validation
+
+Data Transformation
+
+Model Training
+
+Model Saving
+
+2\. Run Prediction
+
 python predict.py
-```
+
+
 
 Example output:
 
-```
+
+
 Prediction: No Machine Failure ✅
-```
 
----
+3\. Launch Streamlit Dashboard
 
-## 3. Launch Streamlit Dashboard
-
-```bash
 streamlit run app.py
-```
 
----
+🖥️ Application Features
 
-# 🖥️ Application Features
+
 
 The Streamlit dashboard provides:
 
-- ✅ Machine sensor input interface
-- ✅ Machine failure prediction
-- ✅ Failure probability score
-- ✅ Interactive ML prediction system
 
----
 
-# 📈 Model Workflow
+✅ Machine sensor input interface
 
-```text
+✅ Machine failure prediction
+
+✅ Failure probability score
+
+✅ Interactive ML prediction system
+
+
+
+📈 Model Workflow
+
 Input Sensor Data
-        ↓
+
+z
+
+&#x20;       ↓
+
+
+
 Data Preprocessing
-        ↓
+
+
+
+&#x20;       ↓
+
+
+
 Machine Learning Model
-        ↓
+
+
+
+&#x20;       ↓
+
+
+
 Failure Prediction
-        ↓
+
+
+
+&#x20;       ↓
+
+
+
 Risk Probability Output
-```
 
----
+🔮 Future Improvements
 
-# 🔮 Future Improvements
+Cloud deployment
 
-- Cloud deployment
-- Real-time IoT sensor integration
-- Model monitoring system
-- Automated model retraining
-- MLOps pipeline implementation
-- Real-time predictive maintenance alerts
+Real-time IoT sensor integration
 
----
+Model monitoring system
 
-## 📸 Application Screenshots
+Automated model retraining
 
-### 🏠 Home Page
+MLOps pipeline implementation
 
-![Home](screenshots/home.png)
+Real-time predictive maintenance alerts
 
----
+👨‍💻 Author
 
-### ✅ Low Risk Prediction
+Hridhaan Singh Dhamani
 
-![Low Risk](screenshots/low_risk.png)
 
----
-
-### ⚠️ High Risk Prediction
-
-![High Risk](screenshots/high_risk.png)
-
-# 👨‍💻 Author
-
-**Hridhaan Singh Dhamani**
 
 Machine Learning | Data Science | Bioinformatics
 
----
 
-# ⭐ Project Status
+
+⭐ Project Status
+
+
 
 Completed ✅
 
+
+
 A production-style End-to-End Predictive Maintenance Machine Learning Pipeline.
+
