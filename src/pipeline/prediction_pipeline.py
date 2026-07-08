@@ -131,3 +131,38 @@ class PredictPipeline:
 
         except Exception as e:
             raise CustomException(e, sys)
+        
+    def predict_probability(self, features):
+
+        try:
+
+            logging.info(
+                "Generating prediction probability"
+            )
+
+            preprocessor = joblib.load(
+                PREPROCESSOR_FILE_PATH
+            )
+
+            model = joblib.load(
+                TRAINED_MODEL_FILE_PATH
+            )
+
+
+            data_scaled = (
+                preprocessor
+                .transform(features)
+            )
+
+
+            probability = (
+                model
+                .predict_proba(data_scaled)
+            )
+
+
+            return probability[0][1]
+
+
+        except Exception as e:
+            raise CustomException(e, sys)    
