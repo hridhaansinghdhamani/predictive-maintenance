@@ -111,6 +111,13 @@ Streamlit Dashboard
 
 ---
 
+# 🤖 Best Performing Model
+
+After evaluating multiple machine learning algorithms, the best-performing model was selected based on predictive performance and saved for inference.
+
+The trained model is used by the Prediction Pipeline and Streamlit application to predict machine failure in real time.
+
+
 # 📂 Project Structure
 
 ```text
@@ -154,7 +161,7 @@ predictive-maintenance/
 ## Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/hridhaansinghdhamani/predictive-maintenance.git
 ```
 
 ## Create Virtual Environment
