@@ -257,6 +257,24 @@ Risk Probability Output
 
 ---
 
+## 📸 Application Screenshots
+
+### 🏠 Home Page
+
+![Home](screenshots/home.png)
+
+---
+
+### ✅ Low Risk Prediction
+
+![Low Risk](screenshots/low_risk.png)
+
+---
+
+### ⚠️ High Risk Prediction
+
+![High Risk](screenshots/high_risk.png)
+
 # 👨‍💻 Author
 
 **Hridhaan Singh Dhamani**

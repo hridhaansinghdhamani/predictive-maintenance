@@ -1,6 +1,6 @@
 import sys
-import pandas as pd
 import joblib
+import pandas as pd
 
 from src.logger import logging
 from src.exception import CustomException
@@ -11,16 +11,113 @@ from src.constants import (
 )
 
 
+class PredictPipeline:
+
+    def __init__(self):
+
+        try:
+
+            logging.info(
+                "Loading Preprocessor..."
+            )
+
+            self.preprocessor = joblib.load(
+                PREPROCESSOR_FILE_PATH
+            )
+
+            logging.info(
+                "Loading Trained Model..."
+            )
+
+            self.model = joblib.load(
+                TRAINED_MODEL_FILE_PATH
+            )
+
+            logging.info(
+                "Prediction Pipeline Loaded Successfully"
+            )
+
+        except Exception as e:
+
+            raise CustomException(
+                e,
+                sys
+            )
+
+    def predict(self, features):
+
+        try:
+
+            transformed_data = (
+                self.preprocessor.transform(
+                    features
+                )
+            )
+
+            prediction = self.model.predict(
+                transformed_data
+            )
+
+            return prediction
+
+        except Exception as e:
+
+            raise CustomException(
+                e,
+                sys
+            )
+
+    def predict_probability(self, features):
+
+        try:
+
+            transformed_data = (
+                self.preprocessor.transform(
+                    features
+                )
+            )
+
+            if hasattr(
+                self.model,
+                "predict_proba"
+            ):
+
+                probability = (
+                    self.model.predict_proba(
+                        transformed_data
+                    )[0][1]
+                )
+
+                return probability
+
+            return 0.0
+
+        except Exception as e:
+
+            raise CustomException(
+                e,
+                sys
+            )
+
+
 class CustomData:
 
     def __init__(
+
         self,
-        Type: str,
-        Air_temperature: float,
-        Process_temperature: float,
-        Rotational_speed: float,
-        Torque: float,
-        Tool_wear: float
+
+        Type,
+
+        Air_temperature,
+
+        Process_temperature,
+
+        Rotational_speed,
+
+        Torque,
+
+        Tool_wear
+
     ):
 
         self.Type = Type
@@ -30,16 +127,11 @@ class CustomData:
         self.Torque = Torque
         self.Tool_wear = Tool_wear
 
-
     def get_data_as_dataframe(self):
 
         try:
 
-            logging.info(
-                "Converting input data into dataframe"
-            )
-
-            custom_data_input_dict = {
+            custom_data = {
 
                 "Type": [
                     self.Type
@@ -66,103 +158,19 @@ class CustomData:
                 ]
             }
 
-
-            return pd.DataFrame(
-                custom_data_input_dict
+            dataframe = pd.DataFrame(
+                custom_data
             )
 
+            logging.info(
+                "Input DataFrame Created Successfully"
+            )
+
+            return dataframe
 
         except Exception as e:
-            raise CustomException(e, sys)
 
-
-
-class PredictPipeline:
-
-
-    def __init__(self):
-        pass
-
-
-    def predict(self, features):
-
-        try:
-
-            logging.info(
-                "Loading preprocessing object"
+            raise CustomException(
+                e,
+                sys
             )
-
-            preprocessor = joblib.load(
-                PREPROCESSOR_FILE_PATH
-            )
-
-
-            logging.info(
-                "Loading trained model"
-            )
-
-            model = joblib.load(
-                TRAINED_MODEL_FILE_PATH
-            )
-
-
-            logging.info(
-                "Applying preprocessing"
-            )
-
-            data_scaled = (
-                preprocessor
-                .transform(features)
-            )
-
-
-            logging.info(
-                "Generating prediction"
-            )
-
-            prediction = (
-                model
-                .predict(data_scaled)
-            )
-
-
-            return prediction
-
-
-        except Exception as e:
-            raise CustomException(e, sys)
-        
-    def predict_probability(self, features):
-
-        try:
-
-            logging.info(
-                "Generating prediction probability"
-            )
-
-            preprocessor = joblib.load(
-                PREPROCESSOR_FILE_PATH
-            )
-
-            model = joblib.load(
-                TRAINED_MODEL_FILE_PATH
-            )
-
-
-            data_scaled = (
-                preprocessor
-                .transform(features)
-            )
-
-
-            probability = (
-                model
-                .predict_proba(data_scaled)
-            )
-
-
-            return probability[0][1]
-
-
-        except Exception as e:
-            raise CustomException(e, sys)    

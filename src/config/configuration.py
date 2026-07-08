@@ -28,6 +28,7 @@ class ConfigurationManager:
             test_data_path=PROCESSED_DATA_DIR / "test.csv"
         )
 
+
     def get_data_validation_config(self) -> DataValidationConfig:
 
         validation_report_path = (
@@ -48,9 +49,15 @@ class ConfigurationManager:
             validation_report_path=validation_report_path
         )
 
+
     def get_data_transformation_config(self) -> DataTransformationConfig:
 
         PREPROCESSOR_FILE_PATH.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        TRAIN_ARRAY_FILE_PATH.parent.mkdir(
             parents=True,
             exist_ok=True
         )
@@ -62,8 +69,14 @@ class ConfigurationManager:
             train_arr_path=TRAIN_ARRAY_FILE_PATH,
             test_arr_path=TEST_ARRAY_FILE_PATH
         )
-    
+
+
     def get_model_trainer_config(self) -> ModelTrainerConfig:
+
+        TRAINED_MODEL_FILE_PATH.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
         MODEL_REPORT_FILE_PATH.parent.mkdir(
             parents=True,
@@ -71,8 +84,8 @@ class ConfigurationManager:
         )
 
         return ModelTrainerConfig(
-        train_arr_path=TRAIN_ARRAY_FILE_PATH,
-        test_arr_path=TEST_ARRAY_FILE_PATH,
-        trained_model_file_path=TRAINED_MODEL_FILE_PATH,
-        model_report_file_path=MODEL_REPORT_FILE_PATH
-    )
+            train_arr_path=TRAIN_ARRAY_FILE_PATH,
+            test_arr_path=TEST_ARRAY_FILE_PATH,
+            trained_model_file_path=TRAINED_MODEL_FILE_PATH,
+            model_report_file_path=MODEL_REPORT_FILE_PATH
+        )

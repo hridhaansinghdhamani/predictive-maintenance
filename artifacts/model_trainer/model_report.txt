@@ -1,0 +1,27 @@
+{
+    "best_model": "Gradient Boosting",
+    "best_roc_auc": 0.9701299469897446,
+    "model_metrics": {
+        "Logistic Regression": {
+            "accuracy": 0.9735,
+            "precision": 0.6666666666666666,
+            "recall": 0.26229508196721313,
+            "f1_score": 0.3764705882352941,
+            "roc_auc": 0.8942923088629428
+        },
+        "Random Forest": {
+            "accuracy": 0.984,
+            "precision": 0.8536585365853658,
+            "recall": 0.5737704918032787,
+            "f1_score": 0.6862745098039216,
+            "roc_auc": 0.9603268543021162
+        },
+        "Gradient Boosting": {
+            "accuracy": 0.9835,
+            "precision": 0.8333333333333334,
+            "recall": 0.5737704918032787,
+            "f1_score": 0.6796116504854369,
+            "roc_auc": 0.9701299469897446
+        }
+    }
+}

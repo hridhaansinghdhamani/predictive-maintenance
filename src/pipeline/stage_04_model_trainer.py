@@ -7,21 +7,26 @@ from src.config.configuration import ConfigurationManager
 from src.components.model_trainer import ModelTrainer
 
 
-class ModelTrainerTrainingPipeline:
+
+class ModelTrainingPipeline:
+
 
     def __init__(self):
         pass
 
 
+
     def initiate_model_training(self):
 
         try:
+
             logging.info(
                 "========== Model Training Started =========="
             )
 
 
             config = ConfigurationManager()
+
 
             model_trainer_config = (
                 config.get_model_trainer_config()
@@ -48,5 +53,13 @@ class ModelTrainerTrainingPipeline:
             )
 
 
+            return model_report
+
+
+
         except Exception as e:
-            raise CustomException(e, sys)
+
+            raise CustomException(
+                e,
+                sys
+            )

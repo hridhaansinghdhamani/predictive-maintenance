@@ -59,5 +59,5 @@ TRAINED_MODEL_FILE_PATH = (
 )
 
 MODEL_REPORT_FILE_PATH = (
-    MODEL_TRAINER_ARTIFACTS_DIR / "model_report.txt"
+    MODEL_TRAINER_ARTIFACTS_DIR / "model_report.json"
 )  

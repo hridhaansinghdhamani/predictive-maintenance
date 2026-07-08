@@ -1,7 +1,39 @@
+# Virtual Environment
 venv/
+env/
+
+# Python
 __pycache__/
 *.pyc
-artifacts/
+*.pyo
+*.pyd
+
+# Logs
 logs/
-data/raw/
-data/processed/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Environment
+.env
+
+# Cache
+.pytest_cache/
+.mypy_cache/

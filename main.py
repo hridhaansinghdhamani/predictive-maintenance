@@ -16,7 +16,7 @@ from src.pipeline.stage_03_data_transformation import (
 )
 
 from src.pipeline.stage_04_model_trainer import (
-    ModelTrainerTrainingPipeline
+    ModelTrainingPipeline
 )
 
 
@@ -47,7 +47,7 @@ if __name__ == "__main__":
 
         print("✅ Data Transformation Completed")
 
-        model_training = ModelTrainerTrainingPipeline()
+        model_training = ModelTrainingPipeline()
         model_training.initiate_model_training()
 
         print("✅ Model Training Completed")
